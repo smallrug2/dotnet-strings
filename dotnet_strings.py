@@ -21,6 +21,8 @@ import argparse
 import os
 import sys
 
+__version__ = "1.1.0"
+
 DEFAULT_KEYWORDS = ["Upgrade", "Level", "Module", "Assembly", "Version"]
 CHUNK_SIZE = 1024 * 1024  # 1 MiB per read
 
@@ -63,6 +65,7 @@ def iter_strings(path, minlen):
 
 def build_parser():
     p = argparse.ArgumentParser(description="Extract printable ASCII strings from a binary.")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("--file", required=True,
                    help="Path to the binary file to scan.")
     p.add_argument("--minlen", type=int, default=4,
